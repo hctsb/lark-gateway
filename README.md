@@ -44,7 +44,7 @@ You write a small rules file, *"when this happens, run that"*, and your script c
 - ⏰ **Scheduled runs too.** Give a route a timer (`tick`); your script can even say when it next needs to run.
 - 🔒 **Least privilege.** Secrets stay in `.env`. Each command sees only the settings its route lists.
 - 🩺 **Easy to watch.** A health page and `health.json`, JSON logs, and alerts in Lark.
-- 🪶 **Small.** One ~14 MB executable, about 40 MB of memory in service.
+- 🪶 **Small.** One ~10 MB executable, about 40 MB of memory in service.
 
 ## Contents
 
@@ -281,6 +281,22 @@ workdir = "C:\\jobs\\approvals"
 retries = 1                              # don't run a "send" twice by itself
 ```
 
+**A button tapped on a card your bot sent:**
+
+```toml
+[[route]]
+name = "card-approve"
+app = "mybot"
+event = "card.action.trigger"
+match = { "event.action.value.app" = ["approvals"] }   # a value you put on the button
+command = ["python", "on_tap.py"]
+workdir = "C:\\jobs\\approvals"
+retries = 1
+pass_app_credentials = true       # to update the card afterwards
+```
+
+In the Lark developer console, turn on `card.action.trigger` under **Events & Callbacks → Callback configuration** (not Event configuration), also through persistent connection. The gateway only tells Lark the tap arrived; to show a result, your command updates the card or replies through Lark's API. Check `event.operator.open_id` before acting on a tap that matters: it says who tapped.
+
 **Only a timer, no events** (e.g. a sync every 10 minutes, as a supervised job with alerts):
 
 ```toml
@@ -418,7 +434,7 @@ The same alert is sent at most once every 30 minutes.
 | Check config after editing | `lark-gateway.exe -check`, then restart |
 | Test alerts | `lark-gateway.exe -test-alert` |
 | Stop / start (Windows) | `nssm stop LarkGateway` / `nssm start LarkGateway` |
-| Update the program | Put the new build beside it as `lark-gateway.new.exe` and run `tools/swap-exe.cmd`: it checks the new build, keeps the old one as a dated backup and restarts |
+| Update the program (Windows) | Put the new build beside the old one as `lark-gateway.new.exe`, copy [`tools/swap-exe.cmd`](tools/swap-exe.cmd) into that same folder, and run it there as administrator (it looks for the program in its own folder). It checks the new build, keeps the old one as a dated backup and restarts the service |
 | Re-run a failed event | Move its file from `spool/<route>/failed/` to `spool/<route>/pending/` |
 | Replay a past event | Copy it from `spool/<route>/done/` to `pending/` |
 | Add a bot or a job | Add an `[[app]]` or `[[route]]`, run `-check`, restart |
