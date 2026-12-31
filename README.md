@@ -6,7 +6,7 @@
 
 **Run your own scripts the moment something happens in Lark.**
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-2B9C9C.svg)](LICENSE) ![Go 1.27+](https://img.shields.io/badge/go-1.27%2B-2E4A7A.svg) ![Windows](https://img.shields.io/badge/runs%20on-Windows%20%7C%20Linux-1F2A44.svg) ![Lark and Feishu](https://img.shields.io/badge/works%20with-Lark%20%26%20Feishu-5CC8C8.svg)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2B9C9C.svg)](LICENSE) ![Go 1.27.5+](https://img.shields.io/badge/go-1.27.5%2B-2E4A7A.svg) ![Windows](https://img.shields.io/badge/runs%20on-Windows%20%7C%20Linux-1F2A44.svg) ![Lark and Feishu](https://img.shields.io/badge/works%20with-Lark%20%26%20Feishu-5CC8C8.svg)
 
 [What it does](#what-it-does) · [Quick start](#quick-start) · [Your first route](#your-first-route-an-echo-bot) · [Configuration](#configuration-reference) · [Operations](#running-it-day-to-day) · [Troubleshooting](#troubleshooting) · [FAQ](#faq)
 
@@ -113,7 +113,7 @@ In the [Lark developer console](https://open.larksuite.com/app) (Feishu: [open.f
 
 **Option A: download** `lark-gateway.exe` from the [Releases](../../releases) page.
 
-**Option B: with Go installed** (1.27 or later):
+**Option B: with Go installed** (1.27.5 or later):
 
 ```bash
 go install github.com/hctsb/lark-gateway@latest
