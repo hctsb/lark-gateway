@@ -1,10 +1,10 @@
 module github.com/hctsb/lark-gateway
 
-go 1.27.0
+go 1.27.5
 
 require (
 	github.com/BurntSushi/toml v1.6.0
-	github.com/larksuite/oapi-sdk-go/v3 v3.12.0
+	github.com/larksuite/oapi-sdk-go/v3 v3.17.0
 	gopkg.in/natefinch/lumberjack.v2 v2.2.1
 )
 
